@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Premium Portal</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/colors.css">
+</head>
+<body>
+    <div class="dashboard-background">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-title">
+                <h1>Dashboard</h1>
+                <p class="welcome-text" id="welcomeText">Welcome back</p>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <span class="logout-icon">🚪</span>
+                <span class="logout-text">Logout</span>
+            </button>
+        </div>
+
+        <!-- Main Dashboard Container -->
+        <div class="dashboard-container">
+            <!-- Navigation Buttons -->
+            <div class="nav-buttons">
+                <button class="nav-btn active" id="profileBtn" data-section="profile">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-label">Profile</span>
+                </button>
+                <button class="nav-btn" id="attendanceBtn" data-section="attendance">
+                    <span class="btn-icon">📋</span>
+                    <span class="btn-label">Attendance</span>
+                </button>
+                <button class="nav-btn" id="cameraBtn" data-section="camera">
+                    <span class="btn-icon">📷</span>
+                    <span class="btn-label">Camera</span>
+                </button>
+            </div>
+
+            <!-- Content Sections -->
+            <div class="content-area">
+                <!-- Profile Section (default) -->
+                <section id="profile" class="section active">
+                    <div class="section-header">
+                        <h2>Your Profile</h2>
+                    </div>
+                    <div class="profile-content">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="40" r="25" fill="#d4af37"/>
+                                    <path d="M 30 75 Q 30 60 50 50 Q 70 60 70 75 Z" fill="#d4af37"/>
+                                </svg>
+                            </div>
+                            <div class="profile-info">
+                                <div class="info-group">
+                                    <label>Username</label>
+                                    <p id="profileUsername">Loading...</p>
+                                </div>
+                                <div class="info-group">
+                                    <label>Login Time</label>
+                                    <p id="profileLoginTime">-</p>
+                                </div>
+                                <div class="info-group">
+                                    <label>Status</label>
+                                    <div class="status-badge">
+                                        <span class="status-dot"></span>
+                                        <span id="profileStatus">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-card">
+                                <span class="stat-label">Total Sessions</span>
+                                <span class="stat-value" id="totalSessions">1</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Last Active</span>
+                                <span class="stat-value" id="lastActive">Just now</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Member Since</span>
+                                <span class="stat-value" id="memberSince">Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance" class="section">
+                    <div class="section-header">
+                        <h2>Attendance Records</h2>
+                    </div>
+                    <div class="attendance-content">
+                        <div class="attendance-stats">
+                            <div class="attendance-card">
+                                <span class="attendance-label">Present Days</span>
+                                <span class="attendance-value" id="presentDays">0</span>
+                            </div>
+                            <div class="attendance-card">
+                                <span class="attendance-label">Absent Days</span>
+                                <span class="attendance-value" id="absentDays">0</span>
+                            </div>
+                            <div class="attendance-card">
+                                <span class="attendance-label">Attendance Rate</span>
+                                <span class="attendance-value" id="attendanceRate">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="attendance-table">
+                            <h3>Class Attendance (9 Periods × 6 Days)</h3>
+                            <div class="table-wrapper">
+                                <table class="period-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Period</th>
+                                            <th id="date0">Monday<br><span class="date-text">09-02-2026</span></th>
+                                            <th id="date1">Tuesday<br><span class="date-text">10-02-2026</span></th>
+                                            <th id="date2">Wednesday<br><span class="date-text">11-02-2026</span></th>
+                                            <th id="date3">Thursday<br><span class="date-text">12-02-2026</span></th>
+                                            <th id="date4">Friday<br><span class="date-text">13-02-2026</span></th>
+                                            <th id="date5">Saturday<br><span class="date-text">14-02-2026</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendanceTableBody">
+                                        <tr>
+                                            <td class="period-label">Period 1</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 2</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 3</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 4</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 5</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 6</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 7</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 8</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="period-label">Period 9</td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge present">✓</span></td>
+                                            <td class="attendance-cell"><span class="status-badge absent">✗</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Camera Section -->
+                <section id="camera" class="section">
+                    <div class="section-header">
+                        <h2>Camera Feed</h2>
+                    </div>
+                    <div class="camera-content">
+                        <div class="camera-controls">
+                            <button class="camera-action-btn" id="startCameraBtn">
+                                <span class="icon">🎥</span>
+                                <span class="text">Start Camera</span>
+                            </button>
+                            <button class="camera-action-btn" id="captureCameraBtn" style="display:none;">
+                                <span class="icon">📸</span>
+                                <span class="text">Capture Photo</span>
+                            </button>
+                            <button class="camera-action-btn" id="stopCameraBtn" style="display:none;">
+                                <span class="icon">⏹️</span>
+                                <span class="text">Stop Camera</span>
+                            </button>
+                        </div>
+
+                        <div class="camera-display">
+                            <video id="cameraFeed" style="display:none;"></video>
+                            <canvas id="cameraCanvas"></canvas>
+                            <img id="capturedImage" style="display:none;" alt="Captured photo">
+                            <div id="cameraPlaceholder" class="camera-placeholder">
+                                <span>📷</span>
+                                <p>Camera feed will appear here</p>
+                            </div>
+                        </div>
+
+                        <button class="camera-action-btn secondary" id="downloadImageBtn" style="display:none;">
+                            <span class="icon">⬇️</span>
+                            <span class="text">Download Photo</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

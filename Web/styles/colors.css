@@ -1,0 +1,47 @@
+/* Light Professional Color Palette */
+:root {
+    /* Backgrounds */
+    --bg-page: #ffffff;         /* pure white page background */
+    --panel-bg: #ffffff;        /* card / panel background */
+    --panel-subtle: #f7f9fc;    /* very light subtle panel shade */
+
+    /* Typography */
+    --font-family: Arial, Helvetica, sans-serif;
+    --text-primary: #0f1724;    /* near-black for primary text */
+    --text-muted: #6b7280;      /* muted slate for secondary text */
+
+    /* Accent */
+    --accent-primary: #2563eb;  /* professional blue */
+    --accent-light: #e6f0ff;    /* very light accent wash */
+    --accent-strong: #1e40af;   /* darker accent */
+
+    /* Borders & Shadows */
+    --border-subtle: #e6eef6;
+    --shadow-soft: rgba(15, 23, 42, 0.06);
+
+    /* Utility */
+    --muted: #9aa6b2;
+    --success: #2f9d7e;
+    --danger: #e0554a;
+
+    /* Transitions */
+    --transition-fast: 0.12s ease;
+    --transition-normal: 0.28s ease;
+}
+
+/* Reusable classes */
+.accent-text { color: var(--accent-primary); }
+.muted-text { color: var(--text-muted); }
+.panel { background: var(--panel-bg); border: 1px solid var(--border-subtle); box-shadow: 0 8px 24px var(--shadow-soft); }
+
+/* Light/Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0b1220;
+        --panel-bg: #0f1724;
+        --panel-subtle: #0b1524;
+        --text-primary: #e6eef6;
+        --text-muted: #b9c6d3;
+        --shadow-soft: rgba(2, 6, 23, 0.6);
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><Label>LOGIN</Label></title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/colors.css">
+</head>
+<body>
+    <div class="premium-background">
+        <!-- Surveillance Camera -->
+        <div class="surveillance-camera">
+            <div class="camera-body">
+                <svg class="camera-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Camera base -->
+                    <rect x="15" y="35" width="70" height="45" rx="8" fill="#2c3e50" style="stroke:var(--accent-primary); stroke-width:2" />
+                    <!-- Camera lens -->
+                    <circle cx="50" cy="57.5" r="20" fill="#1a1a1a" style="stroke:var(--accent-primary); stroke-width:2" />
+                    <!-- Lens reflection -->
+                    <circle cx="50" cy="57.5" r="18" fill="none" stroke="rgba(43,108,163,0.08)" stroke-width="1"/>
+                    <!-- Inner lens -->
+                    <circle cx="50" cy="57.5" r="15" fill="#0a0a0f" stroke="#444" stroke-width="1"/>
+                    <!-- Lens shine -->
+                    <circle cx="44" cy="52" r="4" fill="rgba(255, 255, 255, 0.4)"/>
+                    <!-- Recording light -->
+                    <circle cx="75" cy="42" r="4" fill="#ff3333" class="recording-light"/>
+                </svg>
+            </div>
+            <div class="camera-label">RECORDING</div>
+            <div class="camera-status">
+                <span class="status-dot"></span>
+                <span class="status-text">LIVE</span>
+            </div>
+        </div>
+        
+        <!-- Decorative elements -->
+        <div class="gold-accent top-left"></div>
+        <div class="gold-accent bottom-right"></div>
+        
+        <!-- Main container -->
+        <div class="stage-container">
+            <!-- Login Box Container -->
+            <div class="login-box-wrapper">
+                <div class="login-box-container">
+                    <div class="login-header">
+                        <h1>Login</h1>
+                    </div>
+                    
+                    <form class="premium-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="username">
+                                <span class="gold-label">Username</span>
+                            </label>
+                            <input type="text" id="username" name="username" placeholder="Enter your credentials" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">
+                                <span class="gold-label">Password</span>
+                            </label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Enter Portal</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Decorative corner elements -->
+                <div class="corner-decoration top-right"></div>
+                <div class="corner-decoration bottom-left"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/login.js"></script>
+</body>
+</html>

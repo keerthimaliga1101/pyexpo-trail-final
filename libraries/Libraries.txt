@@ -1,0 +1,22 @@
+
+
+📌insightface
+→ Used for face detection and face embedding.
+
+
+📌 Supporting / commonly required libraries
+
+📌opencv-python (cv2)
+→ Camera access, video frames, image processing.
+
+📌numpy
+→ Handling embeddings (arrays, distance comparison)
+
+📌os
+→ File and dataset handling
+
+📌datetime
+→ Marking date & time for attendance
+
+📌pandas (optional but common)
+→ Storing attendance in CSV / Excel

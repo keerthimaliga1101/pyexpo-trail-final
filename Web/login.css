@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(180deg, var(--bg-page) 0%, var(--panel-subtle) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: var(--panel-bg);
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px var(--shadow-soft);
+    width: 100%;
+    max-width: 420px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container h2 {
+    text-align: center;
+    color: var(--accent-primary);
+    margin-bottom: 22px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: var(--font-family);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+button {
+    padding: 12px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-strong) 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 10px;
+    font-family: var(--font-family);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(37,99,235,0.12);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .login-container {
+        margin: 20px;
+        padding: 30px;
+    }
+    
+    .login-container h2 {
+        font-size: 24px;
+    }
+}
